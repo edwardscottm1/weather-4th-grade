@@ -1,5 +1,5 @@
 import { startWeatherRetrieval } from "./nwsWeatherFunctions.js";
-import { updatePage } from "./updatePage.js";
+import { stopLoading, updatePage } from "./updatePage.js";
 // import { stopLoading } from "./updatePage.js";
 
 
@@ -11,9 +11,9 @@ const allowedLocations = ['city', 'town'];
 function main() {
     // Handle user typing in a location
     handleUserTypeLocation();
-    
+
     // Add event listener to submit button
-    document.querySelector('form').addEventListener('submit', function(evnt) {
+    document.querySelector('form').addEventListener('submit', function (evnt) {
         evnt.preventDefault();
         removeOldSuggestions();
         startLoading();
@@ -38,7 +38,7 @@ function handleUserTypeLocation() {
     // When user types we start a search
     searchLocationElement.addEventListener('input', function () {
         // Get value from entry box
-        const USER_INPUT = searchLocationElement.value.trim() ;
+        const USER_INPUT = searchLocationElement.value.trim();
         // Endpoint that gets location
         const BASE_URL = 'https://photon.komoot.io/api/?q=';
 
@@ -56,7 +56,7 @@ function handleUserTypeLocation() {
             try {
                 // fetch data
                 const response = await fetch(BASE_URL + USER_INPUT);
-                
+
                 // if no errors we pass the data to the filter locations function then create the suggestions
                 if (response.ok) {
                     const data = await response.json();
@@ -71,7 +71,7 @@ function handleUserTypeLocation() {
                 console.error('Error:', error);
             }
         }, 300);
-});
+    });
 }
 
 // Function used to filter locations
@@ -95,16 +95,16 @@ function createSuggestions(suggestedLocations) {
         noLocationElement.innerHTML = '❌ No Location Found';
         noLocationElement.classList.add('suggestion');
         suggestLocationsElement.appendChild(noLocationElement);
-        document.querySelector('#search').setAttribute("disabled", "disabled");
-    } else {   
-    // If locations are found, we create a p tag for each location
-    for (let location of suggestedLocations) {
-        let locationElement = document.createElement('p');
-        locationElement.addEventListener('click', handleClickSuggestion); 
-        locationElement.innerHTML = `📍${location.properties.name}, ${location.properties.state}`;
-        locationElement.classList.add('suggestion');
-        suggestLocationsElement.appendChild(locationElement);  
-        document.querySelector('#search').removeAttribute("disabled");          
+        // document.querySelector('#search').setAttribute("disabled", "disabled");
+    } else {
+        // If locations are found, we create a p tag for each location
+        for (let location of suggestedLocations) {
+            let locationElement = document.createElement('p');
+            locationElement.addEventListener('click', handleClickSuggestion);
+            locationElement.innerHTML = `📍${location.properties.name}, ${location.properties.state}`;
+            locationElement.classList.add('suggestion');
+            suggestLocationsElement.appendChild(locationElement);
+            // document.querySelector('#search').removeAttribute("disabled");
         }
     }
 }
@@ -114,7 +114,7 @@ function removeOldSuggestions() {
     let suggestLocationsElement = document.querySelector('#suggested-locations');
     // Remove padding so div can be hidden
     suggestLocationsElement.style.paddingBlock = '0px';
-    
+
     let suggestedLocations = document.querySelectorAll('.suggestion');
     for (let location of suggestedLocations) {
         location.parentElement.removeChild(location);
@@ -146,39 +146,42 @@ async function getCoordinates() {
     const USER_INPUT = document.querySelector('input[type="search"]').value;
     // console.log(USER_INPUT);
     const BASE_URL = 'https://photon.komoot.io/api/?q=';
+    if (USER_INPUT == '') {
+        return;
+    }
+    clearTimeout(timeout);
 
-        if (USER_INPUT == '') {
-            return;
-        }
-        clearTimeout(timeout);
+    timeout = setTimeout(async () => {
 
-        timeout = setTimeout(async () => {
+        try {
+            const response = await fetch(BASE_URL + USER_INPUT);
 
-            try {
-                const response = await fetch(BASE_URL + USER_INPUT);
-
-                if (response.ok) {
-                    var data = await response.json();
-                    console.log(data);
-                    data = filterLocations(data);
-                    // console.log(data);
-                    let locationData = {
-                        name: `${data[0].properties.name}, ${data[0].properties.state}`,
-                        lon: data[0].geometry.coordinates[0],
-                        lat: data[0].geometry.coordinates[1]
-                    }
-                    console.log('fetching data');
-                    const weatherData = await  startWeatherRetrieval(locationData);
-                    updatePage(weatherData);
-                    
-                } else {
-                    // stopLoading();
-                    throw new Error('Failed to fetch data');
+            if (response.ok) {
+                var data = await response.json();
+                console.log(data);
+                data = filterLocations(data);
+                if (data.length < 1) {
+                    stopLoading();
+                    return;
                 }
-            } catch (error) {
-                console.error('Error:', error);
+                // console.log(data);
+                let locationData = {
+                    name: `${data[0].properties.name}, ${data[0].properties.state}`,
+                    lon: data[0].geometry.coordinates[0],
+                    lat: data[0].geometry.coordinates[1]
+                }
+                console.log('fetching data');
+                const weatherData = await startWeatherRetrieval(locationData);
+                updatePage(weatherData);
+
+            } else {
+                // stopLoading();
+                throw new Error('Failed to fetch data');
             }
-        }, 300);
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }, 300);
 }
 
 

@@ -1,7 +1,7 @@
 "use strict";
 
 // Function used to create x number of elements that will continuously fall down the page
-function createRandomFallingElements(images, count, maxAnimationDelay, animationDuration, imageSize = 0, isRotating=true, isReversed=false) {
+function createRandomFallingElements(images, count, maxAnimationDelay, animationDuration, imageSize = 0, isRotating=true, isReversed=false, randomImage=true) {
 
     // Save each element into an array
     let elements = [];
@@ -38,7 +38,11 @@ function createRandomFallingElements(images, count, maxAnimationDelay, animation
         }
 
         // Give the element a random image
-        element.setAttribute("src", images[Math.floor(Math.random() * images.length)])
+        if (randomImage) {
+            element.setAttribute("src", images[Math.floor(Math.random() * images.length)])
+        } else {
+            element.setAttribute("src", images)
+        }
     
         elements.push(element);
 
@@ -57,10 +61,10 @@ function createRandomFallingElements(images, count, maxAnimationDelay, animation
 
 }
 // For fall
-const images = ["./images/fallingImages/leaf1.svg", "./images/fallingImages/leaf2.svg", "./images/fallingImages/leaf3.svg"];
-createRandomFallingElements(images, 15, 12, 12, 40);
-const images2 = ["./images/fallingImages/fall-jack.svg"];
-createRandomFallingElements(images2, 5, 12, 12, 0, false);
+// const images = ["./images/fallingImages/leaf1.svg", "./images/fallingImages/leaf2.svg", "./images/fallingImages/leaf3.svg"];
+// createRandomFallingElements(images, 15, 12, 12, 40);
+// const images2 = ["./images/fallingImages/fall-jack.svg"];
+// createRandomFallingElements(images2, 5, 12, 12, 0, false, false, false);
 // fall with pumpkins
 // createRandomFallingElements(images, 20, 8, 8, 40);
 
@@ -69,5 +73,5 @@ createRandomFallingElements(images2, 5, 12, 12, 0, false);
 // createRandomFallingElements(images, 15, 20, 20, 74, false, true);
 
 // For halloween
-// const images = ["./images/fallingImages/hallo-bat.svg", "./images/fallingImages/hallo-ghost.svg", "./images/fallingImages/hallo-hat.svg", "./images/fallingImages/hallo-pumpkin.svg", "./images/fallingImages/hallo-skull.svg"];
-// createRandomFallingElements(images, 25, 15, 15, 45, false, false);
+const images = ["./images/fallingImages/hallo-bat.svg", "./images/fallingImages/hallo-ghost.svg", "./images/fallingImages/hallo-hat.svg", "./images/fallingImages/hallo-pumpkin.svg", "./images/fallingImages/hallo-skull.svg"];
+createRandomFallingElements(images, 25, 15, 15, 45, false, false);

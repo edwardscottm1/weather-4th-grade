@@ -73,5 +73,15 @@ function createRandomFallingElements(images, count, maxAnimationDelay, animation
 // createRandomFallingElements(images, 15, 20, 20, 74, false, true);
 
 // For halloween
-const images = ["./images/fallingImages/hallo-bat.svg", "./images/fallingImages/hallo-ghost.svg", "./images/fallingImages/hallo-hat.svg", "./images/fallingImages/hallo-pumpkin.svg", "./images/fallingImages/hallo-skull.svg"];
-createRandomFallingElements(images, 25, 15, 15, 45, false, false);
+// const images = ["./images/fallingImages/hallo-bat.svg", "./images/fallingImages/hallo-ghost.svg", "./images/fallingImages/hallo-hat.svg", "./images/fallingImages/hallo-pumpkin.svg", "./images/fallingImages/hallo-skull.svg"];
+// createRandomFallingElements(images, 25, 15, 15, 45, false, false);
+
+// Para El Dia de los Muertos
+const images_skulls = ["./images/fallingImages/dia-de-los-muertos-skull1.svg", "./images/fallingImages/dia-de-los-muertos-skull2.svg", "./images/fallingImages/dia-de-los-muertos-skull3.svg", "./images/fallingImages/dia-de-los-muertos-skull4.svg", "./images/fallingImages/dia-de-los-muertos-skull5.svg"];
+createRandomFallingElements(images_skulls, 15, 15, 15, 40, false);
+
+
+createRandomFallingElements(["./images/fallingImages/dia-de-los-muertos-cespasuchil.svg"], 8, 15, 15, 40, false);
+// createRandomFallingElements(["./images/fallingImages/dia-de-los-muertos-papel-picado.svg"], 5, 10, 10, 40, false);
+
+

@@ -11,29 +11,29 @@ function main() {
         dayDiv.classList.add('day');
         // Create label to show hour of div
         let hourLabel = document.createElement(`p`);
-        hourLabel.textContent = 'Monday';
+        hourLabel.textContent = '----';
         hourLabel.classList.add('day-label');
         // Create image for condition
         let imageElement = document.createElement('img');
-        imageElement.setAttribute('src', 'nwsConditions/bkn.webp')
+        imageElement.setAttribute('src', 'nwsConditions/cold.webp')
         imageElement.classList.add('image');
         // Create temp label
         let tempDayElement = document.createElement('p');
-        tempDayElement.textContent = '78°F';
+        tempDayElement.textContent = '--°F';
         tempDayElement.classList.add('day-temp');
 
         let tempNightElement = document.createElement('p');
-        tempNightElement.textContent = '54°F';
+        tempNightElement.textContent = '--°F';
         tempNightElement.classList.add('night-temp');
 
         // Create percip label
         let precipElement = document.createElement('p');
-        precipElement.innerHTML = '💦<span>40</span>%';
+        precipElement.innerHTML = '💦<span>--</span>%';
         precipElement.classList.add('day-precip');
 
         // Create wind label
         let windElement = document.createElement('p');
-        windElement.innerHTML = '🍃<span>10 - 20</span>';
+        windElement.innerHTML = '🍃<span>----</span>';
         windElement.classList.add('day-wind');
 
         // Append these elements to the page

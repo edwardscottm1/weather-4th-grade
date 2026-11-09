@@ -11,11 +11,11 @@
     --bg-color-daily: #71d0f9; */
    
     /* fall */
-    /* --bg-color: #e27712;
+    --bg-color: #e27712;
     --bg-color2: #f6ab72;
     --bg-color-nav: #fdcaa6;
     --bg-color-credits: #fbc095;
-    --bg-color-daily: #f2a161; */
+    --bg-color-daily: #f2a161;
    
     /* Halloween */
     /* --bg-color: #ac1af4;
@@ -25,11 +25,11 @@
     --bg-color-daily: #c561f8; */
     
     /* Dia De Los Muertos */
-    --bg-color: #e4007c;
+    /* --bg-color: #e4007c;
     --bg-color2: #f774d8;
     --bg-color-nav: #ffaae3;
     --bg-color-credits: #e294bf;
-    --bg-color-daily: #fd7cd4;
+    --bg-color-daily: #fd7cd4; */
 }
 
 html, body {

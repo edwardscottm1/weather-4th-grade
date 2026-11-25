@@ -3,11 +3,21 @@
 // Export allows hte function be used in another script
 export function updatePage(weatherData) {
     console.log(weatherData);
-    updateCurrent(weatherData.current, weatherData.location, weatherData.dailyForecast, weatherData.hourlyForecast);
-    updateSun(weatherData.sun);
-    updateMoon(weatherData.moonData);
-    updateDay(weatherData.dailyForecast);
-    updateHour(weatherData.hourlyForecast);
+    if (weatherData.current !== undefined) {
+        updateCurrent(weatherData.current, weatherData.location, weatherData.dailyForecast, weatherData.hourlyForecast);
+    }
+    if (weatherData.sun !== undefined) {
+        updateSun(weatherData.sun);
+    } 
+    if (weatherData.moonData !== undefined) {
+        updateMoon(weatherData.moonData);
+    }
+    if (weatherData.dailyForecast !== undefined) {
+        updateDay(weatherData.dailyForecast);
+    }
+    if (weatherData.hourlyForecast !== undefined) {
+        updateHour(weatherData.hourlyForecast);
+    }
 
     let weatherElements = document.querySelectorAll('.data');
     for (let element of weatherElements) {

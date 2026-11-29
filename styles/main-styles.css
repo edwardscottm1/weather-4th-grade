@@ -9,35 +9,56 @@
     --bg-color-nav: #bfd9e4;
     --bg-color-credits: #95d5f0; 
     --bg-color-daily: #71d0f9; */
-   
+
     /* fall */
     --bg-color: #e27712;
     --bg-color2: #f6ab72;
     --bg-color-nav: #fdcaa6;
     --bg-color-credits: #fbc095;
     --bg-color-daily: #f2a161;
-   
+
     /* Halloween */
     /* --bg-color: #ac1af4;
     --bg-color2: #c561f8;
     --bg-color-nav: #e0a2fc;
     --bg-color-credits: #e0a2fc;
     --bg-color-daily: #c561f8; */
-    
+
     /* Dia De Los Muertos */
     /* --bg-color: #e4007c;
     --bg-color2: #f774d8;
     --bg-color-nav: #ffaae3;
     --bg-color-credits: #e294bf;
     --bg-color-daily: #fd7cd4; */
+
+    /* Christmas */
+    --bg-color: rgba(242, 12, 12, 0.281);
+    --bg-color-nav: #f8f8f8be;
+    --bg-color-credits: white;
+    --bg-color-daily: rgba(242, 12, 12, 0.605);
 }
 
-html, body {
+html,
+body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     /* background-color: var(--bg-color); */
     margin: 0px;
+    background-repeat: no-repeat;
     background-attachment: fixed;
-    background-image: linear-gradient(to bottom, var(--bg-color2), var(--bg-color));
+    /* background-image: linear-gradient(to bottom, var(--bg-color2), var(--bg-color)); */
+    background-image:
+        repeating-linear-gradient(45deg,
+            rgba(242, 12, 12, 0.347),
+            rgb(242, 12, 12, 0.347) 45px,
+            rgba(255, 255, 255, 0.327) 45px,
+            rgba(255, 255, 255, 0.327) 60px),
+        repeating-linear-gradient(45deg,
+            rgb(242, 12, 12),
+            rgb(242, 12, 12) 50px,
+            rgb(255, 255, 255) 50px,
+            rgb(255, 255, 255) 100px);
+    /* background-size: cover; */
+    /* background-attachment: fixed; */
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -53,7 +74,8 @@ html, body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-image: linear-gradient(to top, white, rgb(244, 239, 239));;
+    background-image: linear-gradient(to top, white, rgb(244, 239, 239));
+    ;
     border-radius: var(--form-radius);
     box-shadow: 0px 0px 10px 10px rgba(100, 100, 111, 0.2);
     width: calc(15vh * 2);
@@ -64,8 +86,9 @@ html, body {
     justify-content: center;
     gap: 10px;
     z-index: 999;
-    
+
 }
+
 #loading h3 {
     text-align: center;
     font-weight: 400;
@@ -80,8 +103,13 @@ html, body {
 }
 
 @keyframes spin {
-    from {rotate: 0deg;}
-    to {rotate: 360deg;}
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
 }
 
 
@@ -92,8 +120,8 @@ nav {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-direction: row; 
-    
+    flex-direction: row;
+
 }
 
 #title {
@@ -116,11 +144,12 @@ nav {
     display: flex;
     justify-content: center;
 }
+
 #search-location form {
     display: flex;
     justify-content: center;
     gap: 20px;
-    
+
 }
 
 input[type="search"] {
@@ -145,12 +174,14 @@ input[type="search"] {
     box-shadow: 0px 0px 10px 5px rgba(100, 100, 111, 0.2);
 }
 
-.suggestion, .no-location {
+.suggestion,
+.no-location {
     font-size: min(1rem, 2vh);
     margin: 0;
     margin-block: 5px;
     padding: 5px;
 }
+
 .suggestion {
     cursor: pointer;
     user-select: none;
@@ -211,14 +242,14 @@ form {
 
 .data {
     width: 100%;
-    height: 100%;   
+    height: 100%;
     display: flex;
     justify-content: space-around;
     gap: 30px;
     padding: 30px;
     box-sizing: border-box;
     padding-top: 0px;
-    
+
     min-height: 315px;
     max-height: 45vh;
 
@@ -229,17 +260,18 @@ form {
     transition: all 1s ease;
 }
 
-.data > div {
+.data>div {
     background-image: linear-gradient(to bottom, white, rgb(220, 218, 218));
     border-radius: var(--form-radius);
     box-shadow: 0px 0px 10px 5px rgba(79, 79, 84, 0.2);
     transition: all .2s ease;
     box-sizing: border-box;
     padding: 15px;
-   
-    
+
+
 }
-.data > div:hover {
+
+.data>div:hover {
     transform: scale(1.02);
     box-shadow: 0px 0px 15px 5px rgba(79, 79, 84, 0.3);
 }
@@ -269,6 +301,7 @@ h2 {
 #current-data * {
     margin: 0;
 }
+
 #current-temps-div {
     flex: 1.5;
 }
@@ -304,13 +337,14 @@ h2 {
     /* font-size: clamp(.5rem, 8vh, 1.3rem); */
     /* white-space: nowrap; */
 }
-    /* text-align: center; */
+
+/* text-align: center; */
 
 #current-condition-image-div {
     flex: 1;
     display: flex;
     /* align-content: center; */
-    justify-content: center; 
+    justify-content: center;
 }
 
 #current-condition {
@@ -328,7 +362,7 @@ h2 {
     overflow: auto;
     /* display: flex; */
     /* align-items: center; Centers vertically */
-    
+
 }
 
 #current-condition-description {
@@ -358,7 +392,7 @@ h2 {
     font-weight: 100;
 }
 
-#moon-data *{
+#moon-data * {
     margin: 0;
 }
 
@@ -368,7 +402,9 @@ h2 {
     height: max(180px, 25vh);
     border-radius: var(--form-radius);
 }
-#moon-phase-label, #next-full {
+
+#moon-phase-label,
+#next-full {
     font-size: max(1.4rem, 3vh);
 }
 
@@ -376,7 +412,10 @@ h2 {
     margin-bottom: 4px;
 }
 
-#moon-data h2, #hourly-data h2, #daily-data h2, #sun-data h2 {
+#moon-data h2,
+#hourly-data h2,
+#daily-data h2,
+#sun-data h2 {
     font-weight: 100;
     /* font-size: 30px; */
 }
@@ -389,8 +428,8 @@ h2 {
 }
 
 #moon-graphic-wrapper svg {
-    filter: drop-shadow(0 0 30px hsl(220,100%,100%));
-    
+    filter: drop-shadow(0 0 30px hsl(220, 100%, 100%));
+
 }
 
 #daily-data {
@@ -414,10 +453,10 @@ h2 {
     white-space: nowrap;
 
     padding: 3px;
-   
+
 }
 
-#days > div {
+#days>div {
     height: 95%;
     width: 18%;
     margin: .2rem .2rem;
@@ -431,8 +470,9 @@ h2 {
     background-image: linear-gradient(to top, white, rgb(244, 239, 239));
     border-radius: var(--form-radius);
     box-shadow: 0px 0px 10px 1px rgba(79, 79, 84, 0.3);
-    
+
 }
+
 .day img {
     width: 3.7vw;
     height: 3.7vw;
@@ -441,9 +481,10 @@ h2 {
     box-shadow: 0px 0px 10px 2px rgba(79, 79, 84, 0.3);
     /* transform: translateX(30%); */
 }
+
 .day * {
     padding-top: max(.2px, .5%);
-    
+
 }
 
 .day-label {
@@ -473,7 +514,8 @@ h2 {
 
 .day-wind {
     margin: 0px;
-    font-size: clamp(.4rem, .9vw, 1.4rem);;
+    font-size: clamp(.4rem, .9vw, 1.4rem);
+    ;
     font-weight: 300;
 }
 
@@ -515,7 +557,7 @@ h2 {
     gap: .4rem;
 }
 
-#graph-selector > div {
+#graph-selector>div {
     /* background-color: #71d0f9; */
     /* width: 1.3rem; */
     height: clamp(1.2rem, 3vh, 24px);
@@ -530,12 +572,12 @@ h2 {
     align-content: center;
 }
 
-#graph-selector > div:hover {
+#graph-selector>div:hover {
     background-color: #f0ed22;
     box-shadow: rgba(86, 86, 92, 0.2) 0px 0px 5px 2px;
 }
 
-#graph-selector > div:active {
+#graph-selector>div:active {
     background-color: #e4e4d3;
     box-shadow: rgba(25, 25, 25, 0.2) 0px 0px 5px 2px;
 }
@@ -565,18 +607,19 @@ h2 {
     height: fit-content;
     background-image: linear-gradient(to top, var(--bg-color-credits), var(--bg-color));
 
-    translate: 0px 10rem;   
+    translate: 0px 10rem;
     transition: all 1s ease;
 
 }
 
-#credits > * {
+#credits>* {
     padding-left: 30px;
 
 }
 
 /* Color for links */
-a:link, a:visited {
+a:link,
+a:visited {
     color: blue;
 }
 
@@ -587,6 +630,3 @@ a:hover {
 a:active {
     color: gray;
 }
-
-
-

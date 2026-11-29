@@ -83,7 +83,12 @@ function createRandomFallingElements(images, count, maxAnimationDelay, animation
 
 
 // For Thanksgiving
-const images = ["./images/fallingImages/thanksgiving-cornucopia.svg", "./images/fallingImages/thanksgiving-pie.svg", "./images/fallingImages/thanksgiving-turkey.svg"]
+// const images = ["./images/fallingImages/thanksgiving-cornucopia.svg", "./images/fallingImages/thanksgiving-pie.svg", "./images/fallingImages/thanksgiving-turkey.svg"]
+// createRandomFallingElements(images, 15, 15, 15, 70, false);
+
+
+// For Christmas
+const images = ["./images/fallingImages/christmas-candycane.svg"];
 createRandomFallingElements(images, 15, 15, 15, 70, false);
 
 

@@ -238,10 +238,17 @@ async function nwsHourlyForecast(forecastHourlyURL) {
     return hourlyForecastData;
     
 }
-// AI MADE THIS
 // Function used to convert 24 to 12 hour
 function convertTo12Hour(time24) {
-    let [hours, minutes] = time24.split(":");
+    //"2026-11-28T06:52:26-07:00"
+    let str = time24.slice(time24.indexOf("T") + 1);
+    console.log(str);
+    str = str.slice(0, str.indexOf("-"));
+    console.log(str);
+    str = str.slice(0, str.lastIndexOf(":"));
+    console.log(str);
+    // console.log(time24.slice(time24.indexOf("T") + 1));
+    let [hours, minutes] = str.split(":");
 
     hours = Number(hours);
 
@@ -256,26 +263,32 @@ function convertTo12Hour(time24) {
 }
 
 // Function used to get sun data(sunrise and sunset)
-async function getSunData(lon, lat, data) {
-    // We get the timezone
-    let timeZone = data.properties.astronomicalData.sunrise;
-    timeZone = Number(timeZone.slice(19,22));
-    // NOAA needs the data to get data
+async function getSunData(lon, lat) {
 
     const date = new Date();
     const currentDate = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
     
     // Make API call to get data
-    const URL = `https://aa.usno.navy.mil/api/rstt/oneday?date=${currentDate}&coords=${lat},${lon}&tz=${timeZone}`;
+    // https://api.sunrise-sunset.org/v2?lat=${lat}&lng=${lon}&date=${currentDate}
+    const URL = `https://api.sunrise-sunset.org/v2?lat=${lat}&lng=${lon}&date=${currentDate}`;
     try {
         const response = await fetch(URL);
 
         if (response.ok) {
             var data = await response.json();
+            console.log(data);
             // console.log(data);
-            let sunRise = convertTo12Hour(data.properties.data.sundata[1].time);
-            let sunSet = convertTo12Hour(data.properties.data.sundata[3].time);
-            return [sunRise, sunSet];
+            let sunRise = convertTo12Hour(data.sunrise);
+            let sunSet = convertTo12Hour(data.sunset);
+
+            // Hours
+            // console.log(Math.floor(data.day_length / 3600))
+            // // Minutes
+            // console.log(Math.floor((data.day_length % 3600) / 60))
+            // // Seconds
+            // console.log(Math.floor(data.day_length % 60))
+            const dayLength = `${Math.floor(data.day_length / 3600)}:${Math.floor((data.day_length % 3600) / 60)}:${Math.floor(data.day_length % 60) }`;
+            return [sunRise, sunSet, dayLength];
         } else {
             throw new Error('Failed to fetch data');
         }
@@ -381,7 +394,7 @@ export async function startWeatherRetrieval(locationData) {
         let currentData = await nwsCurrentConditions(stationsURL, BASE_URL, headers);
         let dailyForecastData = await nwsDailyForecast(forecastURL);
         let hourlyForecastData = await nwsHourlyForecast(forecastHourlyURL);
-        let sunData = await getSunData(locationData.lon, locationData.lat, data);
+        let sunData = await getSunData(locationData.lon, locationData.lat);
         let moonData = await getMoonData();
         // console.log(moonData);
 

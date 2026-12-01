@@ -270,7 +270,7 @@ async function getSunData(lon, lat) {
     
     // Make API call to get data
     // https://api.sunrise-sunset.org/v2?lat=${lat}&lng=${lon}&date=${currentDate}
-    const URL = `https://api.sunrise-sunset.org/v2?lat=${lat}&lng=${lon}&date=${currentDate}`;
+    const URL = `https://api.sunrise-sunset.org/v2?lat=${lat}&lng=${lon}&date=${"today"}`;
     try {
         const response = await fetch(URL);
 

@@ -630,3 +630,53 @@ a:hover {
 a:active {
     color: gray;
 }
+
+#countdown {
+    position: absolute;
+    background: white;
+    padding: 5px;
+    height: 80px;
+    width: 300px;
+    border-radius: var(--form-radius);
+    top: 20px;
+    right: 0%;
+    margin-right: 30px;
+    box-shadow: 0px 0px 10px 10px rgba(100, 100, 111, 0.2);
+
+    display: grid;
+    grid-template-columns: .3fr .7fr;
+    place-items: center
+}
+
+#countdown img {
+    height: 60px;
+    width: 60px;
+}
+
+
+#countdown * {
+    padding: 0px;
+    margin: 0px;
+    font-weight: 400;
+    text-align: center;
+}
+
+table {
+    /* /* gap: 3px; */
+    border-collapse: separate;
+    /* Required for border-spacing to work */
+    border-spacing: 4px;
+    /* Adds a 10px gap around all cells */
+    /* margin-top: -10px; */ 
+}
+
+td {
+    text-align: center;
+    /* border: 1px solid transparent; */
+    /* padding: 20px; */
+}
+
+tr:first-of-type {
+    font-size: 22px;
+    /* font-family: "Brush Script MT", " Apple Chancery", " Lucida Handwriting", " Segoe Script", cursive; */
+}

@@ -226,14 +226,7 @@ function christmasCountDown(year, month, day, dayStr, imageFile) {
     let hours = Math.floor(((((diff / 1000) / 60) / 60)) % 24);
     let minutes = Math.floor((((diff / 1000) / 60) % 60));
     let seconds = Math.floor((((diff / 1000) % 60)));
-    // const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-
-    // console.log(todayDate);
-    // console.log(christmasDate);
-    // console.log(days);
-    // console.log(hours);
-    // console.log(minutes);
-    // console.log(seconds);
+ 
     text.innerHTML = `<table><caption>${dayStr} Countdown</caption<tr><td>${days}</td><td>${hours}</td><td>${minutes}</td><td>${seconds}</td></tr><tr><td>Days</td><td>Hours</td><td>Mins</td><td>Secs</td></tr></table>`;
 
     setInterval(() => {
@@ -247,7 +240,6 @@ function christmasCountDown(year, month, day, dayStr, imageFile) {
         hours = Math.floor(((((diff / 1000) / 60) / 60)) % 24);
         minutes = Math.floor((((diff / 1000) / 60) % 60));
         seconds = Math.floor((((diff / 1000) % 60)));
-        console.log('test');
         // const days = Math.floor(diff / (1000 * 60 * 60 * 24));
 
         // console.log(todayDate);

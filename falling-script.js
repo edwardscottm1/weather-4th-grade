@@ -26,8 +26,6 @@ function createRandomFallingElements(images, count, maxAnimationDelay, animation
         if (isRotating) {
             element.style.rotate = `${Math.random() * 360}deg`;
         }
-
-
         // Give element appropriate class
         element.classList.add("falling-element");
 
@@ -88,7 +86,48 @@ function createRandomFallingElements(images, count, maxAnimationDelay, animation
 
 
 // For Christmas
-const images = ["./images/fallingImages/christmas-candycane.svg"];
-createRandomFallingElements(images, 15, 15, 15, 70, false);
+// const images = ["./images/fallingImages/christmas-candycane.svg"];
+const images = ["./images/fallingImages/christmas-hat.svg", "./images/fallingImages/christmas-candycane.svg", "./images/fallingImages/christmas-gift.svg"];
+createRandomFallingElements(images, 15, 15, 15, 50, false);
 
 
+
+
+function moveImageSideToSide(img, animationDuration, imageSize=0) {
+    const element = document.createElement("img");
+    element.setAttribute("src", `./images/fallingImages/${img}`);
+    element.classList.add("side-to-side-element");
+    element.style.top = `${Math.random() * 90}%`;
+    element.dataset.direction = "left";
+
+    if (imageSize !== 0) {
+        element.style.height = `${imageSize}px`;
+        element.style.width = "auto";
+
+    }
+    // Start animation left-right
+    element.style.animationName = "left-to-right";
+    element.style.animationDuration = `${animationDuration}s`; 
+    element.style.animationTimingFunction = "linear";
+    element.style.animationIterationCount = "infinite";
+    
+    element.addEventListener("animationiteration", (evnt) => {
+        console.log("test");
+        evnt.currentTarget.style.top = `${Math.random() * 90}%`;
+        console.log(evnt.currentTarget.style.animation);
+        if (evnt.currentTarget.dataset.direction == "left") {
+            evnt.currentTarget.style.animationName = `right-to-left`
+            evnt.currentTarget.dataset.direction = "right";
+            evnt.currentTarget.style.rotate = "y 180deg";
+        } else {
+            evnt.currentTarget.style.animationName = `left-to-right`;
+            evnt.currentTarget.dataset.direction = "left";
+            evnt.currentTarget.style.rotate = "";
+        }
+
+    });
+
+    document.body.appendChild(element);
+}
+
+moveImageSideToSide("snowmobile-grinch.gif", 10, 100);

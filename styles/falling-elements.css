@@ -8,8 +8,15 @@
     /* Ensure user cannot click or select it by accident */
     pointer-events: none;
     user-select: none;
+    /* animation: name duration timing-function delay iteration-count direction fill-mode; */
 }
 
+.side-to-side-element {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    user-select: none;
+}
 
 
 @keyframes fall {
@@ -27,5 +34,23 @@
     }
     100% {
         top: -10%
+    }
+}
+
+
+@keyframes left-to-right {
+    0% {
+        left: -10%;
+    }
+    100% {
+        left: 110%;
+    }
+}
+@keyframes right-to-left {
+    0% {
+        right: -10%;
+    }
+    100% {
+        right: 110%;
     }
 }

@@ -1,123 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <title>Weather</title>
-    <!-- <link rel="icon" type="image/x-icon" href="images/icon.ico"> -->
-    <link rel="icon" type="image/x-icon" href="images/icons/icon-christmas.ico">
-    <link href="styles/main-styles.css" rel="stylesheet" type="text/css">
-    <link href="styles/falling-elements.css" rel="stylesheet" type="text/css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Import chart library -->
-    <script src="https://cdn.anychart.com/releases/8.11.0/js/anychart-base.min.js"></script>
-  </head>
-  <body>
-    <!-- Loading cloud -->
-    <div id="loading">
-      <h3>Fetching Weather</h3>
-      <img src="images/sun.png">
-    </div>
-    <nav>
-      <div><img src="images/icons/icon-christmas.png" alt="Weather icon" id="logo"><h1 id="title">Weather - Merry Christmas</h1></div>
-    </nav>
-    <div id="search-location">
-      <form>
-        <div>
-          <input type="search" placeholder="Enter location">
-          <div id="suggested-locations"></div>
-        </div>
-        <input type="submit" value="Get Weather" id="search">
-      </form>
-    </div>
 
-    <div id="weather-data">
-      <div id="current-sun-moon" class="data">
-        <div id="current-data">
-          <h2 id="location"></h2>
-          <div id="current-main">
-            <div id="current-temps-div">
-              <p id="current-temp">-°F</p>
-              <div id="high-low">
-                <p id="current-day-temp">Day: <span>-</span>°F</p> <p id="current-night-temp">Night: <span>-</span>°F</p>
-              </div>
-            </div>
-            <div id="current-extra-div">
-                <p id="current-wind">Wind: - mph</p>
-                <p id="current-feels-like">Feels Like: -°F</p>
-                <p id="current-precipitation">Precipitation: -%</p>
-                <p id="current-humidity">Humidity: -%</p>
-                <p id="current-dew-point">Dew Point: -°F</p>
-            </div>
-            <div id="current-condition-image-div">
-              <img id="current-condition" src="nwsConditions/cold.webp">
-            </div>
-          
-          </div>
-          <div id="current-condition-container-description">
-            <p id="current-condition-description">If you are reading this, something went wrong</p>
-          </div>
+<head>
+  <meta charset="utf-8">
+  <title>Weather</title>
+  <!-- <link rel="icon" type="image/x-icon" href="images/icon.ico"> -->
+  <link rel="icon" type="image/x-icon" href="images/icons/icon-christmas.ico">
+  <link href="styles/main-styles.css" rel="stylesheet" type="text/css">
+  <link href="styles/falling-elements.css" rel="stylesheet" type="text/css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Import chart library -->
+  <script src="https://cdn.anychart.com/releases/8.11.0/js/anychart-base.min.js"></script>
+</head>
+
+<body>
+  <!-- Loading cloud -->
+  <div id="loading">
+    <h3>Fetching Weather</h3>
+    <img src="images/sun.png">
+  </div>
+  <nav>
+    <div><img src="images/icons/icon-christmas.png" alt="Weather icon" id="logo">
+      <h1 id="title">Weather - Merry Christmas</h1>
+    </div>
+  </nav>
+  <div id="search-location">
+    <form>
+      <div>
+        <input type="search" placeholder="Enter location">
+        <div id="suggested-locations"></div>
       </div>
-        
-        <div  id="sun-data">
-          <h2 style="font-size: 1.6vw;">🌄Sunrise</h2>
-          <h2 class="hour" style="font-size: 2vw;">-:-- AM</h2>
-          <h2 style="font-size: 1.6vw;">🌇Sunset</h2>
-          <h2 class="hour" style="font-size: 2vw;">-:-- PM</h2>
-          <h2 style="font-size: 1.6vw;">🕒Day Length</h2>
-          <h2 class="hour" style="font-size: 2vw;">-:-- PM</h2>
-        </div>
+      <input type="submit" value="Get Weather" id="search">
+    </form>
+  </div>
 
-        <div  id="moon-data">
-          <h2>Moon Phase</h2> 
-          <div id="moon-graphic-wrapper"></div>
-          <p id="moon-phase-label">--------------</p>
-          <p id="next-full">Next Full Moon: <span>------</span></p>
+  <div id="weather-data">
+    <div id="current-sun-moon" class="data">
+      <div id="current-data">
+        <h2 id="location"></h2>
+        <div id="current-main">
+          <div id="current-temps-div">
+            <p id="current-temp">-°F</p>
+            <div id="high-low">
+              <p id="current-day-temp">Day: <span>-</span>°F</p>
+              <p id="current-night-temp">Night: <span>-</span>°F</p>
+            </div>
+          </div>
+          <div id="current-extra-div">
+            <p id="current-wind">Wind: - mph</p>
+            <p id="current-feels-like">Feels Like: -°F</p>
+            <p id="current-precipitation">Precipitation: -%</p>
+            <p id="current-humidity">Humidity: -%</p>
+            <p id="current-dew-point">Dew Point: -°F</p>
+          </div>
+          <div id="current-condition-image-div">
+            <img id="current-condition" src="nwsConditions/cold.webp">
+          </div>
+
+        </div>
+        <div id="current-condition-container-description">
+          <p id="current-condition-description">If you are reading this, something went wrong</p>
         </div>
       </div>
-      <div id="hourly-daily" class="data">
-        <div id="daily-data">
-          <h2>7 Day Forecast</h2>
-          <div id="days">
-            <script src="create-daily-elements.js"></script>
-          </div>
+
+      <div id="sun-data">
+        <h2 style="font-size: 1.6vw;">🌄Sunrise</h2>
+        <h2 class="hour" style="font-size: 2vw;">-:-- AM</h2>
+        <h2 style="font-size: 1.6vw;">🌇Sunset</h2>
+        <h2 class="hour" style="font-size: 2vw;">-:-- PM</h2>
+        <h2 style="font-size: 1.6vw;">🕒Day Length</h2>
+        <h2 class="hour" style="font-size: 2vw;">-:-- PM</h2>
+      </div>
+
+      <div id="moon-data">
+        <h2>Moon Phase</h2>
+        <div id="moon-graphic-wrapper"></div>
+        <p id="moon-phase-label">--------------</p>
+        <p id="next-full">Next Full Moon: <span>------</span></p>
+      </div>
+    </div>
+    <div id="hourly-daily" class="data">
+      <div id="daily-data">
+        <h2>7 Day Forecast</h2>
+        <div id="days">
+          <script src="create-daily-elements.js"></script>
         </div>
-        <div id="hourly-data">
-          <h2>Line Graph: Hourly Forecast </h2>
-          <div id="graph-selector">
-            <div id="hour-temp" data-index="0">🌡️</div>
-            <div id="hour-precip" data-index="1">💦</div>
-            <div id="hour-wind" data-index="2">💨</div>
-          </div>
-          <div id="hours">
-            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-            <canvas id="temps"></canvas>
-            <canvas id="precipitation"></canvas>
-            <canvas id="wind"></canvas>
-            <script src="create-hourly-chart.js"></script>
-          </div>
+      </div>
+      <div id="hourly-data">
+        <h2>Line Graph: Hourly Forecast </h2>
+        <div id="graph-selector">
+          <div id="hour-temp" data-index="0">🌡️</div>
+          <div id="hour-precip" data-index="1">💦</div>
+          <div id="hour-wind" data-index="2">💨</div>
+        </div>
+        <div id="hours">
+          <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+          <canvas id="temps"></canvas>
+          <canvas id="precipitation"></canvas>
+          <canvas id="wind"></canvas>
+          <script src="create-hourly-chart.js"></script>
         </div>
       </div>
     </div>
+  </div>
 
-    <div id="credits">
-      <p>Data courtesy of: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank">National Weather Service</a>, <a href="https://sunrise-sunset.org" target="_blank">Sunrise-Sunset.org</a>
-      and <a href="https://www.icalendar37.net/lunar/app/" target="_blank">icalender37</a> APIs</p>
-    </div>
+  <div id="credits">
+    <cite>
+      <p>Data courtesy of: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank">National
+          Weather Service</a>, <a href="https://sunrise-sunset.org" target="_blank">Sunrise-Sunset.org</a>
+        and <a href="https://www.icalendar37.net/lunar/app/" target="_blank">icalender37</a> APIs</p> <p>Grinch image courtesy of <a href="https://jeromezoller.artstation.com/projects/e0r9PJ" target="_blank">Jerome Zoller</a></p>
+    </cite>
+  </div>
 
-    <!-- <div id="countdown"> -->
+  <!-- <div id="countdown"> -->
 
-    <!-- </div> -->
-    <script src="graph-selector.js"></script>
-    <script type="module" src="updatePage.js"></script>
-    <script type="module" src="nwsWeatherFunctions.js"></script>
-    <script type="module" src="main.js"></script>
+  <!-- </div> -->
+  <script src="graph-selector.js"></script>
+  <script type="module" src="updatePage.js"></script>
+  <script type="module" src="nwsWeatherFunctions.js"></script>
+  <script type="module" src="main.js"></script>
 
-<!-- Turn script on/off to have falling objects -->
-    <script src="falling-script.js"></script>
-  
-    <table>
-      <tr><td>day</td><td>hour</td><td>min</td><td>s</td></tr>
-      <tr><td>day</td><td>hour</td><td>min</td><td>s</td></tr>
-    </table>
+  <!-- Turn script on/off to have falling objects -->
+  <script src="falling-script.js"></script>
+
 </body>
+
 </html>

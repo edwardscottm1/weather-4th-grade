@@ -112,9 +112,9 @@ function moveImageSideToSide(img, animationDuration, imageSize=0) {
     element.style.animationIterationCount = "infinite";
     
     element.addEventListener("animationiteration", (evnt) => {
-        console.log("test");
+        // console.log("test");
         evnt.currentTarget.style.top = `${Math.random() * 90}%`;
-        console.log(evnt.currentTarget.style.animation);
+        // console.log(evnt.currentTarget.style.animation);
         if (evnt.currentTarget.dataset.direction == "left") {
             evnt.currentTarget.style.animationName = `right-to-left`
             evnt.currentTarget.dataset.direction = "right";

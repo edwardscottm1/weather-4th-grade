@@ -141,7 +141,7 @@ function handleClickSuggestion(evnt) {
 
 async function getCoordinates() {
     let timeout;
-    console.log('getting coords')
+    // console.log('getting coords')
     // const searchLocationElement = document.querySelector('input[type="search"]');
     const USER_INPUT = document.querySelector('input[type="search"]').value;
     // console.log(USER_INPUT);

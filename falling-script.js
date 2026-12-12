@@ -92,7 +92,7 @@ createRandomFallingElements(images, 15, 15, 15, 50, false);
 
 
 
-
+// Function used to move image from side-to-side
 function moveImageSideToSide(img, animationDuration, imageSize=0) {
     const element = document.createElement("img");
     element.setAttribute("src", `./images/fallingImages/${img}`);
@@ -130,4 +130,4 @@ function moveImageSideToSide(img, animationDuration, imageSize=0) {
     document.body.appendChild(element);
 }
 
-moveImageSideToSide("snowmobile-grinch.gif", 10, 100);
+moveImageSideToSide("jerome-zoller-santa-sleigh-ride.gif", 10, 200);

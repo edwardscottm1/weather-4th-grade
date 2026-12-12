@@ -19,6 +19,8 @@ function main() {
         startLoading();
         getCoordinates();
     });
+    // Create count down as its christmas!!!!!!!
+    createCountDown(2026, 11, 25, "Christmas", "./images/icons/christmas.svg");
 }
 
 // Function used to show the loading element
@@ -188,51 +190,40 @@ async function getCoordinates() {
 main();
 
 
-
-
-
-
-
-
-
-
-
-
-christmasCountDown(2026, 11, 25, "Christmas", "./images/icons/christmas.svg");
-function christmasCountDown(year, month, day, dayStr, imageFile) {
+function createCountDown(year, month, day, dayStr, imageFile) {
+    // Create container with needed id
     const countdownDiv = document.createElement("div");
     countdownDiv.id = "countdown";
     
+    // Create image element
     const image = document.createElement("img");
-    image.style.height = "100%";
-    image.style.aspectRatio = "auto";
-
-    // image.style.width = "100%";
     image.setAttribute("src", imageFile);
     
+    // Create text that holds timer etc
     const text = document.createElement("h4");
     text.innerHTML = "timer";
+    // Append everything to container then body
     countdownDiv.appendChild(image);
     countdownDiv.appendChild(text);
     document.body.appendChild(countdownDiv);
     
-    
+    // To calculate time left, subtract current date (today) to the target date
+    // Create Date objects
     let targetDate = new Date(year, month, day);
     let todayDate = new Date();
+    // Subtract to get difference
     let diff = targetDate - todayDate;
-
-
+    // Convert the diff (which is milliseconds) to days, hours, minutes, and seconds
     let days = Math.floor(((((diff / 1000) / 60) / 60) / 24));
     let hours = Math.floor(((((diff / 1000) / 60) / 60)) % 24);
     let minutes = Math.floor((((diff / 1000) / 60) % 60));
     let seconds = Math.floor((((diff / 1000) % 60)));
- 
-    text.innerHTML = `<table><caption>${dayStr} Countdown</caption<tr><td>${days}</td><td>${hours}</td><td>${minutes}</td><td>${seconds}</td></tr><tr><td>Days</td><td>Hours</td><td>Mins</td><td>Secs</td></tr></table>`;
+    // In the text, add a table to show timer
+    text.innerHTML = `<table><caption>${dayStr}Countdown</caption<tr><td>${days}</td><td>${hours}</td><td>${minutes}</td><td>${seconds}</td></tr><tr><td>Days</td><td>Hours</td><td>Mins</td><td>Secs</td></tr></table>`;
 
+    // Set interval to keep updating countdown
     setInterval(() => {
-        //     const todayDate = new Date();
-        //     let diff = targetDate - todayDate;
-
+        // Repeat same process as before
         todayDate = new Date();
         diff = targetDate - todayDate;
 
@@ -240,16 +231,7 @@ function christmasCountDown(year, month, day, dayStr, imageFile) {
         hours = Math.floor(((((diff / 1000) / 60) / 60)) % 24);
         minutes = Math.floor((((diff / 1000) / 60) % 60));
         seconds = Math.floor((((diff / 1000) % 60)));
-        // const days = Math.floor(diff / (1000 * 60 * 60 * 24));
 
-        // console.log(todayDate);
-        // console.log(christmasDate);
-        // console.log(days);
-        // console.log(hours);
-        // console.log(minutes);
-        // console.log(seconds);
         text.innerHTML = `<table><caption>${dayStr} Countdown</caption<tr><td>${days}</td><td>${hours}</td><td>${minutes}</td><td>${seconds}</td></tr><tr><td>Days</td><td>Hours</td><td>Mins</td><td>Secs</td></tr></table>`;
-
-
     }, 1000);
 }
